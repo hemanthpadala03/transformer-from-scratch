@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nanoforge"
+version = "0.1.0"
+description = "A GPT-style transformer built from scratch, with hand-written Triton kernels."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Hemanth Padala" }]
+
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+    "regex>=2023.10.3",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "triton>=2.2",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+nanoforge = "nanoforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "requires_cuda: test needs a CUDA GPU + triton (auto-skipped otherwise)",
+]
