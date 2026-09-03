@@ -23,6 +23,7 @@ checkpoints_smoke/
 .mypy_cache/
 .coverage
 htmlcov/
+.ai-feedback.jsonl
 
 # editors / OS
 .vscode/
