@@ -103,7 +103,7 @@ runs end-to-end on that card; `configs/tiny_shakespeare.yaml` reflects that budg
 - [x] Tokenizer, model, loss, KV cache, training loop, generation
 - [x] Fused Triton softmax kernel + benchmark
 - [x] Fused Triton LayerNorm kernel (forward + backward) + benchmark
-- [ ] Fill in `benchmarks/RESULTS.md` with real numbers from the target GPU
+- [x] Fill in `benchmarks/RESULTS.md` with real numbers from the target GPU
 - [ ] FlashAttention-style fused attention kernel (softmax + QK^T + PV in one kernel)
 - [ ] Speculative decoding on top of the existing KV cache path
 
